@@ -314,3 +314,153 @@ a.ts-btn.ts-ghost{color:var(--gold)!important}
   .ts-about{gap:26px}
   #contact>a.ts-btn,#contact-ar>a.ts-btn{width:100%}
 }
+
+/* ==========================================================================
+   Round 2: portrait hero, credits strip, work-list reveal
+   ========================================================================== */
+
+/* hero: his own portrait behind the name instead of the studio wall */
+.ts-hero::before{
+  background:url("about.webp") 50% 32%/cover no-repeat;
+  filter:grayscale(1) brightness(.66) contrast(1.1);
+}
+.ts-hero::after{
+  background:
+    radial-gradient(90% 80% at 50% 42%,rgba(10,10,10,.16) 0%,rgba(10,10,10,.72) 58%,#0A0A0A 100%),
+    linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,.30) 30%,rgba(10,10,10,.92) 82%,#0A0A0A 100%);
+}
+
+/* credits strip under the hero */
+.ts-credits{
+  background:#0A0A0A;text-align:center;
+  padding:26px clamp(18px,4vw,40px) 24px;
+  border-bottom:1px solid rgba(212,168,67,.18);
+}
+.ts-credits-l{
+  display:block;font-family:Manrope,sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:.34em;text-transform:uppercase;color:rgba(212,168,67,.55);
+  margin:0 0 12px;padding-left:.34em;
+}
+.ts-credits ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.ts-credits li{
+  display:flex;align-items:center;font-family:Cinzel,serif;font-weight:500;
+  font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#CFC9BD;white-space:nowrap;
+}
+.ts-credits li:not(:last-child)::after{content:"\00b7";margin:0 13px;color:rgba(212,168,67,.5);font-size:15px}
+.ts[lang="ar"] .ts-credits-l{letter-spacing:normal;font-size:12px;padding-left:0}
+.ts[lang="ar"] .ts-credits li{font-family:"TsCairo",system-ui,Tahoma,sans-serif;font-size:15px;letter-spacing:0}
+
+/* work list: show 8 items, then a quiet reveal */
+.ts-rel.ts-clip .ts-rel-i:nth-child(n+7){display:none}
+.ts-more{
+  grid-column:1/-1;justify-self:center;margin:18px auto 4px;
+  background:transparent;color:var(--gold);cursor:pointer;
+  border:1px solid rgba(212,168,67,.42);border-radius:2px;
+  font-family:Cinzel,serif;font-weight:600;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;padding:12px 26px;min-height:44px;
+  transition:background .3s var(--ease),border-color .3s var(--ease);
+}
+.ts-more:hover{background:rgba(212,168,67,.08);border-color:rgba(212,168,67,.85)}
+.ts[lang="ar"] .ts-more{font-family:"TsCairo",system-ui,Tahoma,sans-serif;letter-spacing:0;font-size:14px;text-transform:none}
+
+@media (max-width:699px){
+  .ts-hero::before{background-position:50% 18%}
+  .ts-credits{padding:22px 16px 20px}
+  .ts-credits li{font-size:12px;letter-spacing:.1em}
+  .ts-credits li:not(:last-child)::after{margin:0 9px}
+}
+
+/* ==========================================================================
+   Round 3: hero composition with the portrait
+   mobile: full-bleed portrait, text centred below his face
+   desktop: portrait on one side, text column on the other
+   ========================================================================== */
+.ts-hero{
+  justify-content:center;text-align:center;
+  padding:88px 18px 64px;min-height:86vh;
+}
+.ts-hero::before{
+  inset:0;left:0;right:0;width:auto;
+  background:url("about.webp") 50% 4%/cover no-repeat;
+  filter:grayscale(1) brightness(.52) contrast(1.1);
+  -webkit-mask-image:none;mask-image:none;
+}
+.ts-hero::after{
+  background:
+    radial-gradient(120% 62% at 50% 12%,rgba(10,10,10,.20) 0%,rgba(10,10,10,.66) 55%,#0A0A0A 100%),
+    linear-gradient(180deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.30) 34%,rgba(10,10,10,.86) 74%,#0A0A0A 100%);
+}
+.ts-hero-in{align-items:center;text-align:center;margin:0 auto}
+.ts-hero .ts-social{justify-content:center}
+.ts-hero .ts-bubble{text-align:center}
+
+@media(min-width:900px){
+  .ts-hero{
+    justify-content:flex-start;text-align:left;
+    padding:96px clamp(28px,6vw,96px);min-height:92vh;
+  }
+  .ts-hero::before{
+    inset:0 0 0 auto;left:auto;right:0;width:58%;
+    background:url("about.webp") 52% 22%/cover no-repeat;
+    filter:grayscale(1) brightness(.74) contrast(1.04);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 16%,#000 34%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 16%,#000 34%);
+  }
+  .ts-hero::after{
+    background:
+      linear-gradient(90deg,#0A0A0A 0%,#0A0A0A 30%,rgba(10,10,10,.78) 46%,rgba(10,10,10,.18) 68%,rgba(10,10,10,.55) 100%),
+      linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 26%,rgba(10,10,10,0) 66%,rgba(10,10,10,.85) 100%);
+  }
+  .ts-hero-in{align-items:flex-start;text-align:left;margin:0;max-width:600px}
+  .ts-hero .ts-social{justify-content:flex-start}
+  .ts-hero .ts-bubble{text-align:left;margin-left:0;margin-right:0}
+  .ts-hero .ts-btn{margin-left:0}
+}
+
+/* Arabic: mirrored composition */
+@media(min-width:900px){
+  .ts[lang="ar"] .ts-hero{justify-content:flex-end;text-align:right}
+  .ts[lang="ar"] .ts-hero::before{
+    inset:0 auto 0 0;right:auto;left:0;
+    -webkit-mask-image:linear-gradient(270deg,transparent 0%,rgba(0,0,0,.55) 16%,#000 34%);
+    mask-image:linear-gradient(270deg,transparent 0%,rgba(0,0,0,.55) 16%,#000 34%);
+  }
+  .ts[lang="ar"] .ts-hero::after{
+    background:
+      linear-gradient(270deg,#0A0A0A 0%,#0A0A0A 30%,rgba(10,10,10,.78) 46%,rgba(10,10,10,.18) 68%,rgba(10,10,10,.55) 100%),
+      linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 26%,rgba(10,10,10,0) 66%,rgba(10,10,10,.85) 100%);
+  }
+  .ts[lang="ar"] .ts-hero-in{align-items:flex-end;text-align:right;margin:0 0 0 auto}
+  .ts[lang="ar"] .ts-hero .ts-social{justify-content:flex-end}
+  .ts[lang="ar"] .ts-hero .ts-bubble{text-align:right}
+  .ts[lang="ar"] .ts-hero .ts-btn{margin-right:0;margin-left:auto}
+}
+
+/* mobile hero: portrait as a band above the text, no overlap */
+@media(max-width:899px){
+  .ts-hero{
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+    padding:44vh 18px 46px;min-height:0;
+  }
+  .ts-hero::before{
+    inset:0 0 auto 0;height:56vh;width:auto;
+    background:url("about.webp") 50% 10%/cover no-repeat;
+    filter:grayscale(1) brightness(.62) contrast(1.06);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.35) 86%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.35) 86%,transparent 100%);
+  }
+  .ts-hero::after{
+    background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.10) 30%,rgba(10,10,10,.55) 78%,#0A0A0A 100%);
+  }
+  .ts-hero-in{align-items:center;text-align:center;margin:0 auto;max-width:100%}
+  .ts-hero .ts-avatar{width:64px;height:64px;margin-bottom:18px}
+}
+
+/* the old site's own hero background (hero-bg.webp) was still painting on the element */
+.ts-hero{background:#0A0A0A}
+
+/* credits: no trailing separators when the names wrap on small screens */
+@media(max-width:760px){
+  .ts-credits ul{gap:10px 18px}
+  .ts-credits li:not(:last-child)::after{content:none;margin:0}
+}
