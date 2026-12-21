@@ -476,3 +476,7 @@ a.ts-btn.ts-ghost{color:var(--gold)!important}
 
 /* the artist strip now sits just above contact: same quiet treatment, a little air */
 .ts-credits{border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold)}
+
+/* book price: a real number now, not the ask link */
+.ts-book .ts-price-num{font-family:Manrope,system-ui,sans-serif;font-size:22px;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--gold)}
+.ts[lang="ar"] .ts-book .ts-price-num{font-family:"TsCairo",system-ui,Tahoma,sans-serif;letter-spacing:0;font-size:20px}
