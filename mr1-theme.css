@@ -500,3 +500,14 @@ a.ts-btn.ts-ghost{color:var(--gold)!important}
   .ts-wasticky{transition:opacity .25s ease}
   .ts-wasticky.at-top{opacity:0;pointer-events:none}
 }
+
+/* mobile hero: tighten the gaps (not the name or the portrait) so the main WhatsApp button clears the fold on a 390x844 phone */
+@media (max-width:699px){
+  .ts-avatar{width:64px;height:64px;margin-bottom:12px}
+  .ts-hero .ts-tag{margin-bottom:12px}
+  .ts-social{margin-top:16px;gap:6px}
+  .ts-social a{padding:8px 10px}
+  .ts-hero .ts-bubble{margin:16px 0 14px;padding:10px 6px;font-size:13.5px;line-height:1.6}
+  .ts-hero-cta{gap:8px;margin-top:0}
+  .ts-hero-in .ts-btn{min-height:48px;padding:14px 18px}
+}
