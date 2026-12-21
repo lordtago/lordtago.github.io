@@ -464,3 +464,15 @@ a.ts-btn.ts-ghost{color:var(--gold)!important}
   .ts-credits ul{gap:10px 18px}
   .ts-credits li:not(:last-child)::after{content:none;margin:0}
 }
+
+/* published service prices (numbers replace the "ask for the price" link) */
+.ts-card .ts-price-num{
+  font-family:Manrope,system-ui,sans-serif;font-size:16px;font-weight:700;
+  letter-spacing:.04em;text-transform:none;color:var(--gold);padding-top:8px;
+}
+.ts-card .ts-price-num .per{font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.ts[lang="ar"] .ts-card .ts-price-num{font-family:"TsCairo",system-ui,Tahoma,sans-serif;letter-spacing:0}
+.ts[lang="ar"] .ts-card .ts-price-num .per{font-family:"TsCairo",system-ui,Tahoma,sans-serif;letter-spacing:0;text-transform:none}
+
+/* the artist strip now sits just above contact: same quiet treatment, a little air */
+.ts-credits{border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold)}
