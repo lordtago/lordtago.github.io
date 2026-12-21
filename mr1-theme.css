@@ -480,3 +480,23 @@ a.ts-btn.ts-ghost{color:var(--gold)!important}
 /* book price: a real number now, not the ask link */
 .ts-book .ts-price-num{font-family:Manrope,system-ui,sans-serif;font-size:22px;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--gold)}
 .ts[lang="ar"] .ts-book .ts-price-num{font-family:"TsCairo",system-ui,Tahoma,sans-serif;letter-spacing:0;font-size:20px}
+
+/* hero CTA: WhatsApp + email stack the same way in both languages */
+.ts-hero-cta{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin-top:2px}
+.ts-hero-cta .ts-btn{margin:0!important;width:100%;text-align:center;box-sizing:border-box}
+@media (min-width:900px){
+  .ts-hero-cta{width:auto;max-width:none;align-items:flex-start}
+  .ts-hero-cta .ts-btn{width:auto;min-width:280px}
+}
+
+/* small screens: smaller floating WhatsApp button, and hero copy kept clear of it */
+@media (max-width:699px){
+  .ts-wasticky{width:48px;height:48px;bottom:14px;inset-inline-end:14px}
+  .ts-hero .ts-bubble{padding-inline-end:62px;box-sizing:border-box}
+}
+
+/* mobile: the floating WhatsApp button stays out of the hero, which has its own CTA */
+@media (max-width:699px){
+  .ts-wasticky{transition:opacity .25s ease}
+  .ts-wasticky.at-top{opacity:0;pointer-events:none}
+}
