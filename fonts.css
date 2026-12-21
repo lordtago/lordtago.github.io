@@ -1,0 +1,6 @@
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url('cinzel-latin.woff2') format('woff2');}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url('manrope-latin.woff2') format('woff2');}
+/* the old markup still names Saira / Saira Condensed: point those names at the
+   local files so no request goes to Google Fonts */
+@font-face{font-family:'Saira';font-style:normal;font-weight:300 800;font-display:swap;src:url('manrope-latin.woff2') format('woff2');}
+@font-face{font-family:'Saira Condensed';font-style:normal;font-weight:400 900;font-display:swap;src:url('cinzel-latin.woff2') format('woff2');}
