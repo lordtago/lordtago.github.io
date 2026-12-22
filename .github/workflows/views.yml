@@ -5,15 +5,20 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+env:
+  # PUBLISH=0: the job still runs and still fails red if YouTube blocks the scrape,
+  # but it does not write new numbers to the page. Flip to "1" to publish again.
+  PUBLISH: "0"
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q yt-dlp
+      - run: pip install -q --upgrade yt-dlp
       - run: python3 scripts/update_views.py
       - name: Commit if changed
         run: |
