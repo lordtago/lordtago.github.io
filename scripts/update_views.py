@@ -9,6 +9,33 @@ OWN = "UCoPRcf3z3_1qdQBdwgq9t1A"
 OWN_HANDLE = "lordtago"
 API = "https://returnyoutubedislikeapi.com/votes?videoId="
 
+STATIC_RE = re.compile(r'(<b dir="ltr" class="ts-ytviews">)([^<]*)(</b>)')
+
+
+def fmt(t):
+    """Same formatting the page's JS uses for the figure."""
+    if t >= 1e6:
+        v = "%.1f" % (t / 1e6)
+        if v.endswith(".0"):
+            v = v[:-2]
+        return v + "M+"
+    if t >= 1e3:
+        return str(int(round(t / 1e3))) + "K+"
+    return str(t)
+
+
+def parse_static(v):
+    v = v.strip()
+    try:
+        if v.endswith("M+"):
+            return float(v[:-2]) * 1e6
+        if v.endswith("K+"):
+            return float(v[:-2]) * 1e3
+        return float(v)
+    except Exception:
+        return None
+
+
 html = open('index.html', encoding='utf-8').read()
 works = re.findall(r'<section id="work".*?</section>', html, re.S)
 ids = []
@@ -113,10 +140,26 @@ stats["videos"] = vids
 stats["own"] = sorted(own)
 stats["external_total"] = sum(vids.values())
 
+total = stats["channel_views_base"] + stats["external_total"]
+figure = fmt(total)
+print("figure", figure)
+
 if not PUBLISH:
-    print("PUBLISH=0, stats.json not written")
+    print("PUBLISH=0, nothing written")
     sys.exit(0)
 
 stats["updated"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
 json.dump(stats, open('stats.json', 'w', encoding='utf-8'), indent=1)
 print("wrote stats.json", stats["updated"])
+
+# keep the no-JS figure in index.html in step with the data, upward only
+current = [parse_static(m.group(2)) for m in STATIC_RE.finditer(html)]
+if any(c is not None and c > total for c in current):
+    print("STATIC-NUMBER-HIGHER than the computed total, index.html left alone:", current)
+else:
+    new_html, n = STATIC_RE.subn(lambda m: m.group(1) + figure + m.group(3), html)
+    if n and new_html != html:
+        open('index.html', 'w', encoding='utf-8').write(new_html)
+        print("index.html static figure ->", figure, "in", n, "places")
+    else:
+        print("index.html static figure already", figure)

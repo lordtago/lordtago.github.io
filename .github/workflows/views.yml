@@ -6,9 +6,9 @@ on:
 permissions:
   contents: write
 env:
-  # PUBLISH=0: the job still runs and still fails red if YouTube blocks the scrape,
-  # but it does not write new numbers to the page. Flip to "1" to publish again.
-  PUBLISH: "0"
+  # PUBLISH=0 would hold the numbers without writing them; 1 publishes the fresh
+  # counts to stats.json and to the no-JS figure in index.html.
+  PUBLISH: "1"
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "views-bot"
           git config user.email "views-bot@users.noreply.github.com"
-          git add stats.json
+          git add stats.json index.html
           git diff --cached --quiet || git commit -m "Update view counts"
           for i in 1 2 3; do
             git pull --rebase origin main && git push && exit 0
