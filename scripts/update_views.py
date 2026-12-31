@@ -43,7 +43,9 @@ for w in works:
     for m in re.findall(r'youtu\.be/([\w-]{11})', w):
         if m not in ids:
             ids.append(m)
-for block in re.findall(r'var (?:WORKS|PIN)=\[(.*?)\];', html, re.S):
+# Latest Releases are counted too, so a new track he sends is added to the figure
+# without anyone editing this script.
+for block in re.findall(r'var (?:WORKS|PIN|RELEASES)=\[(.*?)\];', html, re.S):
     for x in re.findall(r'id:"([\w-]{11})"', block):
         if x not in ids:
             ids.append(x)
